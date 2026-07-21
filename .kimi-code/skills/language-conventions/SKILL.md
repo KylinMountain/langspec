@@ -1,43 +1,43 @@
 ---
 name: language-conventions
-description: 各语言"超越语法"的编码规范与惯用法（Go/Python/Rust/TypeScript/Java）——命名、错误处理、API 设计、项目布局、lint 工具链。编写或审查这些语言的代码、判断命名是否地道（如 Go 包名不 stutter、Python 类名不过长）、或为项目配置 ruff/clippy/golangci-lint/eslint/checkstyle 等检查时使用。
+description: "Beyond-the-syntax" coding conventions and idioms per language (Go/Python/Rust/TypeScript/Java) — naming, error handling, API design, project layout, lint toolchains. Use when writing or reviewing code in these languages, judging whether naming is idiomatic (e.g. Go package names don't stutter, Python class names aren't overlong), or configuring checks such as ruff/clippy/golangci-lint/eslint/checkstyle for a project.
 ---
 
-# Language Conventions — 语言惯用法规范
+# Language Conventions — Idiomatic Usage Rules
 
-语法正确 ≠ 地道。本 skill 回答"这门语言的规范/惯用法是什么"，覆盖 linter 管不到的 taste 部分，并把能机械检查的规则交给工具。
+Syntactically correct ≠ idiomatic. This skill answers "what are this language's conventions/idioms", covering the taste that linters can't enforce, and delegates mechanically checkable rules to tools.
 
-## 什么时候用
+## When to use
 
-- **写代码前**：读对应语言的 `references/<lang>.md`，照其规则与 ✓/✗ 示例写
-- **审查代码**：对应该语言文件的「AI 常见反模式」节逐条检查
-- **配置工具链**：从该语言文件的「Lint 工具链」节复制最小配置与 CI 命令
+- **Before writing code**: read the corresponding language's `references/<lang>.md` and follow its rules and ✓/✗ examples
+- **When reviewing code**: check item by item against the "Common AI anti-patterns" section of that language's file
+- **When configuring the toolchain**: copy the minimal config and CI commands from the "Lint toolchain" section of that language's file
 
-## 跨语言通则（AI 生成代码最常违反的六类）
+## Cross-language principles (the six categories AI-generated code violates most often)
 
-1. **命名不 stutter、不堆上下文**：Go `io.Reader` 而非 `io.IOReader`；TS 接口不加 `I` 前缀；类名不要把全限定名塞进去（反例：`TransitRouterBandwidthPackageForDescribeTransitRouterBandwidthPackagesOutput`）
-2. **错误处理用本语言惯用法**：Go `if err != nil` 立即处理；Rust 库代码返回 `Result` 用 `?` 传播、禁 `unwrap()`；Python 捕获具体异常、禁裸 `except:`；Java 不吞异常、不用异常做控制流；TS `catch` 后是 `unknown` 需 narrowing
-3. **Java/C# 习惯不外溢**：Go/Rust 的 getter 不加 `Get`/`get_` 前缀；Python 没有真正的 private，单下划线约定即可
-4. **truthiness 与比较按语言来**：Python `is None` 而非 `== None`；TS 默认值用 `??` 而非 `||`；Go error 字符串小写、无结尾标点
-5. **循环用高层抽象**：Python 推导式、Rust 迭代器适配器、Go `range`，避免手写索引循环
-6. **布局遵守社区标准**：不要把 Java 的 `com.example.deep` 深包树带进 Go/Python 项目
+1. **Naming that doesn't stutter or pile up context**: Go `io.Reader`, not `io.IOReader`; no `I` prefix on TS interfaces; don't cram fully-qualified names into class names (counterexample: `TransitRouterBandwidthPackageForDescribeTransitRouterBandwidthPackagesOutput`)
+2. **Error handling follows the language's own idioms**: in Go, handle `if err != nil` immediately; in Rust library code, return `Result` and propagate with `?`, no `unwrap()`; in Python, catch specific exceptions, no bare `except:`; in Java, don't swallow exceptions or use them for control flow; in TS, values caught by `catch` are `unknown` and need narrowing
+3. **Don't let Java/C# habits spill over**: no `Get`/`get_` prefix on getters in Go/Rust; Python has no true private — the single-underscore convention is enough
+4. **Truthiness and comparisons per language**: Python `is None`, not `== None`; TS defaults use `??`, not `||`; Go error strings are lowercase with no trailing punctuation
+5. **Loops use high-level abstractions**: Python comprehensions, Rust iterator adapters, Go `range` — avoid hand-written index loops
+6. **Layout follows community standards**: don't bring Java's `com.example.deep` package trees into Go/Python projects
 
-## 各语言速览
+## Per-language quick look
 
-- **Go** — 包名短小、不重复进标识符；getter 无 `Get`；`ctx context.Context` 是第一参数；initialisms 保持全大写（`userID` 非 `userId`）。详见 [references/go.md](references/go.md)
-- **Python** — 函数变量 `snake_case`、类 `PascalCase`；`is None`；禁可变默认参数；资源用 `with`；现代类型写法 `X | None`、`list[int]`。详见 [references/python.md](references/python.md)
-- **Rust** — 转换前缀 `as_`/`to_`/`into_` 有语义；参数用 `&str` 而非 `&String`；库代码禁 `unwrap()`（测试/bin 按需）；公共类型尽早实现 `Debug` 等常见 trait。详见 [references/rust.md](references/rust.md)
-- **TypeScript** — 禁 `any` 用 `unknown` + narrowing；命名导出、不要 default export；接口无 `I` 前缀；`??`/`?.`；string-literal union 优于 enum。详见 [references/typescript.md](references/typescript.md)
-- **Java** — 不可变类 + 防御性拷贝；返回空集合而非 null、`Optional` 只做返回类型；`@Override` 必标；`try-with-resources`；禁通配符 import。详见 [references/java.md](references/java.md)
+- **Go** — short package names that aren't repeated inside identifiers; getters without `Get`; `ctx context.Context` as the first parameter; initialisms stay all-caps (`userID`, not `userId`). See [references/go.md](references/go.md)
+- **Python** — functions and variables `snake_case`, classes `PascalCase`; `is None`; no mutable default arguments; resources managed with `with`; modern type syntax `X | None`, `list[int]`. See [references/python.md](references/python.md)
+- **Rust** — conversion prefixes `as_`/`to_`/`into_` carry meaning; parameters take `&str`, not `&String`; no `unwrap()` in library code (tests/bins as needed); implement common traits like `Debug` on public types early. See [references/rust.md](references/rust.md)
+- **TypeScript** — no `any`, use `unknown` + narrowing; named exports, no default export; no `I` prefix on interfaces; `??`/`?.`; string-literal unions over enums. See [references/typescript.md](references/typescript.md)
+- **Java** — immutable classes + defensive copies; return empty collections instead of null, `Optional` only as a return type; always annotate `@Override`; `try-with-resources`; no wildcard imports. See [references/java.md](references/java.md)
 
-## Lint 工具速查
+## Lint toolchain cheat sheet
 
-| 语言 | 格式化 | Linter | 类型检查 |
+| Language | Formatter | Linter | Type checker |
 |---|---|---|---|
-| Go | gofmt / goimports | go vet, staticcheck, golangci-lint | 编译器 |
+| Go | gofmt / goimports | go vet, staticcheck, golangci-lint | compiler |
 | Python | ruff format / black | ruff, bandit | mypy / pyright |
-| Rust | rustfmt | clippy | 编译器 |
+| Rust | rustfmt | clippy | compiler |
 | TypeScript | prettier / biome | eslint + typescript-eslint | tsc --strict |
-| Java | google-java-format / spotless | checkstyle, Error Prone, SpotBugs | 编译器 |
+| Java | google-java-format / spotless | checkstyle, Error Prone, SpotBugs | compiler |
 
-各工具的最小可用配置与 CI 命令见对应 references 文件的「Lint 工具链」节。原则：能机械执行的规则全部交给 CI，人/agent 只维护 linter 覆盖不了的 taste。
+The minimal working config and CI commands for each tool are in the "Lint toolchain" section of the corresponding references file. Principle: hand every mechanically enforceable rule to CI; humans/agents only maintain the taste that linters can't cover.
