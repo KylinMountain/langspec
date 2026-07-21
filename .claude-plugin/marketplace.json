@@ -2,7 +2,7 @@
   "name": "langspec",
   "description": "Language conventions & idioms knowledge base (Go/Python/Rust/TypeScript/Java) — the rules beyond syntax, plus lint toolchain configs.",
   "owner": {
-    "name": "evilkylin"
+    "name": "KylinMountain"
   },
   "plugins": [
     {

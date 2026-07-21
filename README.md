@@ -54,11 +54,11 @@ Each language has one reference file with a fixed 7-section structure:
 
 ```bash
 # Inside a Claude Code session
-/plugin marketplace add evilkylin/langspec
+/plugin marketplace add git@home:KylinMountain/langspec.git
 /plugin install language-conventions@langspec
 
-# Or from the terminal
-claude plugin marketplace add https://github.com/evilkylin/langspec
+# Or from the terminal (any git URL works; use the owner/repo shorthand once mirrored to GitHub)
+claude plugin marketplace add git@home:KylinMountain/langspec.git
 claude plugin install language-conventions@langspec
 ```
 
