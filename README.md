@@ -1,29 +1,29 @@
 # langspec
 
-各语言「超越语法」的编码规范与惯用法知识库，做成 AI 编码代理可直接加载的 skill（同样适合人类查阅）。
+Language conventions and idioms **beyond syntax** — packaged as an installable skill for AI coding agents (and a good read for humans too).
 
-语法正确 ≠ 地道。每种语言都有一套资深开发者心照不宣、但 AI 生成代码经常违反的约定：命名不 stutter、错误处理用本语言惯用法、布局遵守社区标准……本仓库把这些约定系统化，每门语言一份带 ✓/✗ 示例的规范，外加 lint/format 工具链的最小配置——**能机械检查的规则全部交给 CI，文档只承载工具覆盖不了的 taste**。
+Syntactically correct ≠ idiomatic. Every language has a set of conventions that experienced developers take for granted but AI-generated code routinely violates: no stuttering names, idiomatic error handling, community-standard project layout… This repo systematizes those conventions — one reference per language, every rule with ✓/✗ examples — plus minimal configs for each language's lint/format toolchain. **Anything a machine can check goes to CI; the docs carry only the taste that linters can't.**
 
-覆盖语言：**Go · Python · Rust · TypeScript · Java**
+Languages covered: **Go · Python · Rust · TypeScript · Java**
 
-## 为什么做这个
+## Why
 
-- AI 生成的代码语法总是对的，但经常产出 `TransitRouterBandwidthPackageForDescribeTransitRouterBandwidthPackagesOutput` 这种把全限定名塞进类名的"翻译腔"代码（真实案例：[volcengine-python-sdk#54](https://github.com/volcengine/volcengine-python-sdk/issues/54)）
-- OpenAI 的 [Harness engineering](https://openai.com/index/harness-engineering/) 一文给出了方法论：把规范"机械执行"——linter 能管的写成 lint 配置，人/agent 只维护 linter 管不到的部分
+- AI-generated code is always syntactically valid, yet it produces things like `TransitRouterBandwidthPackageForDescribeTransitRouterBandwidthPackagesOutput` — a fully qualified name crammed into a class name (real case: [volcengine-python-sdk#54](https://github.com/volcengine/volcengine-python-sdk/issues/54)).
+- OpenAI's [Harness engineering](https://openai.com/index/harness-engineering/) describes the method: enforce conventions *mechanically* — encode what linters can check into lint configs, and keep only what they can't in documentation.
 
-## 内容长这样
+## What the rules look like
 
-每条规则具体可检查，附正反例。摘几条感受一下：
+Every rule is concrete and checkable, with ✓/✗ examples:
 
 ```go
-// ✗ stuttering：包名重复进标识符
+// ✗ stuttering: package name repeated in the identifier
 type IOReader interface { ... }        // io.IOReader
 // ✓
 type Reader interface { ... }          // io.Reader
 ```
 
 ```python
-# ✗ 可变默认参数（AI 最常犯的错误之一）
+# ✗ mutable default argument (one of the most common AI mistakes)
 def f(xs=[]):
     ...
 # ✓
@@ -32,32 +32,32 @@ def f(xs=None):
 ```
 
 ```rust
-// ✗ 参数类型过具体（clippy::ptr_arg）
+// ✗ needlessly specific parameter type (clippy::ptr_arg)
 fn greet(name: &String) { ... }
 // ✓
 fn greet(name: &str) { ... }
 ```
 
-每门语言一个文件，固定 7 节：
+Each language has one reference file with a fixed 7-section structure:
 
-1. **权威文档**——规则出处，带已验证的官方链接（Effective Go、PEP 8、Rust API Guidelines、Google TS/Java Style Guide 等）
-2. **命名规范**
-3. **错误处理惯用法**
-4. **API/类型设计惯用法**
-5. **项目布局约定**
-6. **AI 常见反模式**——按出现频率排序的"翻译腔"清单
-7. **Lint 工具链**——ruff / clippy / golangci-lint / eslint / checkstyle 等的最小可用配置 + CI 命令
+1. **Authoritative documents** — rule sources with verified official links (Effective Go, PEP 8, Rust API Guidelines, Google TS/Java Style Guides, …)
+2. **Naming conventions**
+3. **Error-handling idioms**
+4. **API / type-design idioms**
+5. **Project layout conventions**
+6. **Common AI anti-patterns** — the "translated-from-another-language" smell list
+7. **Lint toolchain** — minimal working configs + CI commands for ruff / clippy / golangci-lint / eslint / checkstyle etc.
 
-## 安装
+## Install
 
-### Claude Code（plugin marketplace，推荐）
+### Claude Code (plugin marketplace, recommended)
 
 ```bash
-# 在 Claude Code 会话内
+# Inside a Claude Code session
 /plugin marketplace add evilkylin/langspec
 /plugin install language-conventions@langspec
 
-# 或在终端
+# Or from the terminal
 claude plugin marketplace add https://github.com/evilkylin/langspec
 claude plugin install language-conventions@langspec
 ```
@@ -65,45 +65,45 @@ claude plugin install language-conventions@langspec
 ### Kimi Code
 
 ```bash
-# 全局（所有项目可用）
+# Globally (available in all projects)
 cp -r .kimi-code/skills/language-conventions ~/.kimi-code/skills/
 
-# 或项目级：把 .kimi-code/skills/language-conventions 复制到目标项目的 .kimi-code/skills/ 下
+# Or per-project: copy .kimi-code/skills/language-conventions into the target project's .kimi-code/skills/
 ```
 
-### 其他 agent 工具 / 手动
+### Other agent tools / manual
 
-skill 主体是标准 Agent Skills 格式（YAML frontmatter + markdown 的 `SKILL.md`），兼容该规范的工具均可直接使用：
+The skill is standard Agent Skills format (a `SKILL.md` with YAML frontmatter + markdown) — any tool compatible with that spec can load it directly:
 
 ```bash
-# Claude Code 手动安装（不用 marketplace 时）
+# Manual install for Claude Code (without the marketplace)
 cp -r .kimi-code/skills/language-conventions ~/.claude/skills/
 ```
 
-纯人工查阅：直接读 `.kimi-code/skills/language-conventions/` 下的文件即可。
+Just browsing? Read the files under `.kimi-code/skills/language-conventions/` directly.
 
-## 使用方式
+## Usage
 
-- **写代码前**：读对应语言的 `references/<lang>.md`，照规则与 ✓/✗ 示例写
-- **审查代码**：对照该语言「AI 常见反模式」节逐条检查
-- **配置工具链**：从「Lint 工具链」节复制最小配置与 CI 命令，把机械规则交给工具
+- **Before writing code**: read `references/<lang>.md` and follow its rules and ✓/✗ examples
+- **When reviewing code**: check against the language's "Common AI anti-patterns" section
+- **Setting up a toolchain**: copy the minimal config and CI commands from the "Lint toolchain" section and let machines enforce the mechanical rules
 
-## 仓库结构
+## Repository layout
 
 ```
-├── .claude-plugin/marketplace.json          # Claude Code marketplace 清单
-├── .kimi-code/skills/language-conventions/  # skill 单一来源（Kimi Code project skill 布局）
-│   ├── SKILL.md                             # 入口：跨语言通则 + 各语言速览 + lint 速查表
-│   └── references/                          # 各语言详细规范（7 节结构）
+├── .claude-plugin/marketplace.json          # Claude Code marketplace manifest
+├── .kimi-code/skills/language-conventions/  # single source of the skill (Kimi Code project-skill layout)
+│   ├── SKILL.md                             # entry: cross-language principles + per-language quick looks + lint table
+│   └── references/                          # per-language references (7-section structure)
 │       ├── go.md  python.md  rust.md  typescript.md  java.md
-├── research/                                # 联网调研原始资料（规则的全部来源）
-└── docs/superpowers/                        # 设计规格与实现计划
+├── research/                                # raw web-research material (all rule sources)
+└── docs/superpowers/                        # design spec and implementation plan
 ```
 
-## 规则来源
+## Sources
 
-全部规则提炼自各语言权威文档，链接均实际验证过：Effective Go、Go Code Review Comments、Uber Go Style Guide、PEP 8/20/257、Google Python Style Guide、Rust API Guidelines、Rust Style Guide、Clippy lint 列表、Google TypeScript Style Guide、TypeScript Handbook、typescript-eslint、Google Java Style Guide、Effective Java。调研过程见 `research/`。
+All rules are distilled from authoritative documents, with links actually verified during research: Effective Go, Go Code Review Comments, Uber Go Style Guide, PEP 8/20/257, Google Python Style Guide, Rust API Guidelines, Rust Style Guide, the Clippy lint list, Google TypeScript Style Guide, TypeScript Handbook, typescript-eslint, Google Java Style Guide, and Effective Java. See `research/` for the full material.
 
 ## License
 
-待定（发布前补充，建议 MIT 或 Apache-2.0）。
+TBD (to be added before publication — MIT or Apache-2.0 recommended).
