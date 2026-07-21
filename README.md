@@ -66,9 +66,9 @@ claude plugin install language-conventions@langspec
 
 ```bash
 # Globally (available in all projects)
-cp -r .kimi-code/skills/language-conventions ~/.kimi-code/skills/
+cp -r skills/language-conventions ~/.kimi-code/skills/
 
-# Or per-project: copy .kimi-code/skills/language-conventions into the target project's .kimi-code/skills/
+# Or per-project: copy skills/language-conventions into the target project's .kimi-code/skills/
 ```
 
 ### Other agent tools / manual
@@ -77,10 +77,10 @@ The skill is standard Agent Skills format (a `SKILL.md` with YAML frontmatter + 
 
 ```bash
 # Manual install for Claude Code (without the marketplace)
-cp -r .kimi-code/skills/language-conventions ~/.claude/skills/
+cp -r skills/language-conventions ~/.claude/skills/
 ```
 
-Just browsing? Read the files under `.kimi-code/skills/language-conventions/` directly.
+Just browsing? Read the files under `skills/language-conventions/` directly.
 
 ## Usage
 
@@ -91,18 +91,16 @@ Just browsing? Read the files under `.kimi-code/skills/language-conventions/` di
 ## Repository layout
 
 ```
-├── .claude-plugin/marketplace.json          # Claude Code marketplace manifest
-├── .kimi-code/skills/language-conventions/  # single source of the skill (Kimi Code project-skill layout)
-│   ├── SKILL.md                             # entry: cross-language principles + per-language quick looks + lint table
-│   └── references/                          # per-language references (7-section structure)
-│       ├── go.md  python.md  rust.md  typescript.md  java.md
-├── research/                                # raw web-research material (all rule sources)
-└── docs/superpowers/                        # design spec and implementation plan
+├── .claude-plugin/marketplace.json  # Claude Code marketplace manifest
+└── skills/language-conventions/     # the skill (standard Agent Skills layout)
+    ├── SKILL.md                     # entry: cross-language principles + per-language quick looks + lint table
+    └── references/                  # per-language references (7-section structure)
+        ├── go.md  python.md  rust.md  typescript.md  java.md
 ```
 
 ## Sources
 
-All rules are distilled from authoritative documents, with links actually verified during research: Effective Go, Go Code Review Comments, Uber Go Style Guide, PEP 8/20/257, Google Python Style Guide, Rust API Guidelines, Rust Style Guide, the Clippy lint list, Google TypeScript Style Guide, TypeScript Handbook, typescript-eslint, Google Java Style Guide, and Effective Java. See `research/` for the full material.
+All rules are distilled from authoritative documents, with links actually verified during research: Effective Go, Go Code Review Comments, Uber Go Style Guide, PEP 8/20/257, Google Python Style Guide, Rust API Guidelines, Rust Style Guide, the Clippy lint list, Google TypeScript Style Guide, TypeScript Handbook, typescript-eslint, Google Java Style Guide, and Effective Java.
 
 ## License
 

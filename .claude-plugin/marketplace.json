@@ -11,7 +11,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./.kimi-code/skills"
+        "./skills"
       ],
       "keywords": [
         "style-guide",
