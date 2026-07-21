@@ -1,6 +1,6 @@
 ---
 name: language-conventions
-description: "Beyond-the-syntax" coding conventions and idioms per language (Go/Python/Rust/TypeScript/Java) — naming, error handling, API design, project layout, lint toolchains. Use when writing or reviewing code in these languages, judging whether naming is idiomatic (e.g. Go package names don't stutter, Python class names aren't overlong), or configuring checks such as ruff/clippy/golangci-lint/eslint/checkstyle for a project.
+description: Beyond-the-syntax coding conventions and idioms per language (Go/Python/Rust/TypeScript/Java) — naming, error handling, API design, project layout, lint toolchains. Use when writing or reviewing code in these languages, judging whether naming is idiomatic (e.g. Go package names do not stutter, Python class names are not overlong), or configuring checks such as ruff/clippy/golangci-lint/eslint/checkstyle for a project.
 ---
 
 # Language Conventions — Idiomatic Usage Rules
