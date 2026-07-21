@@ -1,0 +1,29 @@
+{
+  "name": "langspec",
+  "description": "Language conventions & idioms knowledge base (Go/Python/Rust/TypeScript/Java) — the rules beyond syntax, plus lint toolchain configs.",
+  "owner": {
+    "name": "evilkylin"
+  },
+  "plugins": [
+    {
+      "name": "language-conventions",
+      "description": "各语言\"超越语法\"的编码规范与惯用法（Go/Python/Rust/TypeScript/Java）——命名、错误处理、API 设计、项目布局、AI 常见反模式、lint 工具链。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.kimi-code/skills"
+      ],
+      "keywords": [
+        "style-guide",
+        "conventions",
+        "idioms",
+        "lint",
+        "go",
+        "python",
+        "rust",
+        "typescript",
+        "java"
+      ]
+    }
+  ]
+}
