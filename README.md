@@ -50,34 +50,21 @@ Each language has one reference file with a fixed 7-section structure:
 
 ## Install
 
-### Claude Code (plugin marketplace, recommended)
+The skill itself is plain **Agent Skills format** — one `SKILL.md` + markdown references, zero tool-specific code. Every tool below loads the exact same files from `skills/language-conventions/`; only the install location differs.
+
+| Tool | Install |
+|---|---|
+| **Claude Code** | `claude plugin marketplace add git@home:KylinMountain/langspec.git` then `claude plugin install language-conventions@langspec` (or copy to `~/.claude/skills/`) |
+| **Codex CLI** | `cp -r skills/language-conventions ~/.codex/skills/` (or into the project's `.agents/skills/` — the shared cross-agent discovery directory) |
+| **Kimi Code** | `cp -r skills/language-conventions ~/.kimi-code/skills/` (or into the project's `.kimi-code/skills/`) |
+| **Any Agent-Skills-compatible tool** | Copy `skills/language-conventions/` into that tool's skills directory |
+| **No skill support?** | Paste `SKILL.md` into your `AGENTS.md` / `CLAUDE.md`, or just read the files — they're plain markdown |
+
+Claude Code users can also run everything from inside a session:
 
 ```bash
-# Inside a Claude Code session
 /plugin marketplace add git@home:KylinMountain/langspec.git
 /plugin install language-conventions@langspec
-
-# Or from the terminal (any git URL works; use the owner/repo shorthand once mirrored to GitHub)
-claude plugin marketplace add git@home:KylinMountain/langspec.git
-claude plugin install language-conventions@langspec
-```
-
-### Kimi Code
-
-```bash
-# Globally (available in all projects)
-cp -r skills/language-conventions ~/.kimi-code/skills/
-
-# Or per-project: copy skills/language-conventions into the target project's .kimi-code/skills/
-```
-
-### Other agent tools / manual
-
-The skill is standard Agent Skills format (a `SKILL.md` with YAML frontmatter + markdown) — any tool compatible with that spec can load it directly:
-
-```bash
-# Manual install for Claude Code (without the marketplace)
-cp -r skills/language-conventions ~/.claude/skills/
 ```
 
 Just browsing? Read the files under `skills/language-conventions/` directly.
