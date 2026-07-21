@@ -26,9 +26,9 @@ description: 各语言"超越语法"的编码规范与惯用法（Go/Python/Rust
 
 - **Go** — 包名短小、不重复进标识符；getter 无 `Get`；`ctx context.Context` 是第一参数；initialisms 保持全大写（`userID` 非 `userId`）。详见 [references/go.md](references/go.md)
 - **Python** — 函数变量 `snake_case`、类 `PascalCase`；`is None`；禁可变默认参数；资源用 `with`；现代类型写法 `X | None`、`list[int]`。详见 [references/python.md](references/python.md)
-- **Rust** — 转换前缀 `as_`/`to_`/`into_` 有语义；参数用 `&str` 而非 `&String`；`unwrap()` 仅限测试；公共类型尽早实现 `Debug` 等常见 trait。详见 [references/rust.md](references/rust.md)
+- **Rust** — 转换前缀 `as_`/`to_`/`into_` 有语义；参数用 `&str` 而非 `&String`；库代码禁 `unwrap()`（测试/bin 按需）；公共类型尽早实现 `Debug` 等常见 trait。详见 [references/rust.md](references/rust.md)
 - **TypeScript** — 禁 `any` 用 `unknown` + narrowing；命名导出、不要 default export；接口无 `I` 前缀；`??`/`?.`；string-literal union 优于 enum。详见 [references/typescript.md](references/typescript.md)
-- **Java** — 面向接口声明（`List` 非 `ArrayList`）；静态工厂 `of`/`from`；参数多用 Builder；`try-with-resources`；`Optional` 只做返回类型。详见 [references/java.md](references/java.md)
+- **Java** — 不可变类 + 防御性拷贝；返回空集合而非 null、`Optional` 只做返回类型；`@Override` 必标；`try-with-resources`；禁通配符 import。详见 [references/java.md](references/java.md)
 
 ## Lint 工具速查
 

@@ -4,12 +4,12 @@
 
 ## 权威文档
 
-- **Google TypeScript Style Guide** — https://google.github.io/styleguide/tsguide.html — Google 官方公开版（内部指南的删节版，志愿者按需推送更新）。本文命名、类、函数、类型系统、禁用特性等规则主要来自此，已完整通读。
+- **Google TypeScript Style Guide** — https://google.github.io/styleguide/tsguide.html — Google 官方公开版（内部指南的删节版，志愿者按需推送更新）。本文命名、类、函数、类型系统、禁用特性等规则主要来自此。
 - **TypeScript Handbook** — https://www.typescriptlang.org/docs/handbook/intro.html — 官方手册入口；类型收窄见 https://www.typescriptlang.org/docs/handbook/2/narrowing.html 。
 - **Do's and Don'ts（Declaration Files）** — https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html — 官方 API 类型设计准则，同样适用于普通源码。
 - **typescript-eslint Rules** — https://typescript-eslint.io/rules/ — 官方规则索引（100+ 条），标注了 ✅ recommended / 🔒 strict / 🎨 stylistic / 💭 需类型信息。
 - **typescript-eslint Getting Started / Typed Linting** — https://typescript-eslint.io/getting-started/ 及 https://typescript-eslint.io/getting-started/typed-linting — flat config 与类型感知 lint 的官方配置方法。
-- **tsconfig 参考** — https://www.typescriptlang.org/tsconfig — 已核实 `noUncheckedIndexedAccess`、`exactOptionalPropertyTypes`、`verbatimModuleSyntax`、`noImplicitOverride` 等选项存在。
+- **tsconfig 参考** — https://www.typescriptlang.org/tsconfig
 - **Prettier 配置文档** — https://prettier.io/docs/configuration — 官方格式化器。
 - **Biome 上手文档** — https://biomejs.dev/guides/getting-started/ — formatter+linter 一体工具，官方站。
 
@@ -178,7 +178,7 @@ const user = JSON.parse(raw) as User;          // ✗ 运行时形状完全未�
 (user!.profile!.address as Address).city!;     // ✗
 const data: unknown = JSON.parse(raw);         // ✓
 if (isUser(data)) { useUser(data); }           // ✓ 运行时 type guard
-user?.profile?.address.city ?? 'unknown';      // ✓ 可选链 + ?? 
+user?.profile?.address.city ?? 'unknown';      // ✓ 可选链 + ??
 ```
 
 2. **冗余类型标注**：给可平凡推断的初始化写标注（Google 明确要求省略）。

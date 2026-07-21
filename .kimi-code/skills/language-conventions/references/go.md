@@ -6,7 +6,7 @@
 
 ## 权威文档
 
-| 文档 | 已验证 URL | 地位/状态 |
+| 文档 | URL | 地位/状态 |
 |---|---|---|
 | Effective Go | https://go.dev/doc/effective_go | 官方。页首自述写于 2009 年、不再积极更新（不含泛型/modules），仍是核心语言惯例基线 |
 | Go Code Review Comments | https://go.dev/wiki/CodeReviewComments | 官方 wiki。自我定位为 Effective Go 的补充，是 code review 意见的"简写清单" |
