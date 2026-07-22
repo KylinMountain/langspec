@@ -10,6 +10,7 @@
       "description": "Idiomatic conventions beyond syntax for Go, Python, Rust, TypeScript and Java — naming, error handling, API design, project layout, common AI anti-patterns, and lint toolchain configs.",
       "source": "./",
       "strict": false,
+      "license": "MIT",
       "skills": [
         "./skills"
       ],

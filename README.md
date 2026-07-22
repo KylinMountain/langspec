@@ -91,4 +91,4 @@ All rules are distilled from authoritative documents, with links actually verifi
 
 ## License
 
-TBD (to be added before publication — MIT or Apache-2.0 recommended).
+[MIT](LICENSE)
