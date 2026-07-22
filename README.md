@@ -54,7 +54,7 @@ The skill itself is plain **Agent Skills format** — one `SKILL.md` + markdown 
 
 | Tool | Install |
 |---|---|
-| **Claude Code** | `claude plugin marketplace add git@home:KylinMountain/langspec.git` then `claude plugin install language-conventions@langspec` (or copy to `~/.claude/skills/`) |
+| **Claude Code** | `claude plugin marketplace add KylinMountain/langspec` then `claude plugin install language-conventions@langspec` (or copy to `~/.claude/skills/`) |
 | **Codex CLI** | `cp -r skills/language-conventions ~/.codex/skills/` (or into the project's `.agents/skills/` — the shared cross-agent discovery directory) |
 | **Kimi Code** | `cp -r skills/language-conventions ~/.kimi-code/skills/` (or into the project's `.kimi-code/skills/`) |
 | **Any Agent-Skills-compatible tool** | Copy `skills/language-conventions/` into that tool's skills directory |
@@ -63,7 +63,7 @@ The skill itself is plain **Agent Skills format** — one `SKILL.md` + markdown 
 Claude Code users can also run everything from inside a session:
 
 ```bash
-/plugin marketplace add git@home:KylinMountain/langspec.git
+/plugin marketplace add KylinMountain/langspec
 /plugin install language-conventions@langspec
 ```
 
