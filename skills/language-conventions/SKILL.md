@@ -12,6 +12,24 @@ Syntactically correct ≠ idiomatic. This skill answers "what are this language'
 - **Before writing code**: read the corresponding language's `references/<lang>.md` and follow its rules and ✓/✗ examples
 - **When reviewing code**: check item by item against the "Common AI anti-patterns" section of that language's file
 - **When configuring the toolchain**: copy the minimal config and CI commands from the "Lint toolchain" section of that language's file
+- **When you need the exact upstream wording**: the primary documents are vendored under `sources/` — read them from disk instead of fetching them from the network. See "Looking up a primary source" below.
+
+## Looking up a primary source
+
+`references/<lang>.md` is the distilled answer and is usually enough. Go to `sources/` only
+to quote or verify exact upstream wording. Large documents there are **split into
+per-section chunks** (350 files, none over ~5k tokens) precisely so you never have to load
+a whole style guide:
+
+1. `grep -ri "<the rule>" sources/<lang>/` — the path of the match tells you the section.
+2. Read **only the file that matched.** Its header names the document, section, and source URL.
+3. Browsing rather than searching? Open the document's `INDEX.md` (section list with word
+   counts) and pick one chunk. [sources/INDEX.md](sources/INDEX.md) lists every document.
+
+Never read a whole document directory, and never cat multiple chunks "for context" — one
+chunk is self-contained and attributable. [sources/NOTICE.md](sources/NOTICE.md) records
+provenance, licenses, and the sources that are deliberately link-only (Oracle's JLS, tool
+docs, and others).
 
 ## Cross-language principles (the six categories AI-generated code violates most often)
 

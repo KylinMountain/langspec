@@ -6,13 +6,13 @@
 
 ## Authoritative documents
 
-| Document | URL | Status |
-| --- | --- | --- |
-| Rust API Guidelines | https://rust-lang.github.io/api-guidelines/ | Official API design guide written by the Rust library team; every rule has a C-XXX number (e.g. C-GETTER); self-described as "guidelines, not mandates" |
-| Rust Style Guide | https://doc.rust-lang.org/stable/style-guide/ | Official definition of the default style, the reference standard for rustfmt; 4-space indentation, 100-column line width, trailing commas, etc. |
-| Clippy documentation and lint list | https://doc.rust-lang.org/clippy/ and https://rust-lang.github.io/rust-clippy/master/index.html | The official lint tool, currently 828 lints, categorized as correctness(deny)/suspicious/style/complexity/perf(warn)/pedantic/nursery/restriction/cargo(allow) |
-| Rust Design Patterns | https://rust-unofficial.github.io/patterns/ | Community-maintained (rust-unofficial org) collection of design patterns/idioms/anti-patterns; unofficial but the de facto standard reference |
-| Cargo Package Layout | https://doc.rust-lang.org/cargo/guide/project-layout.html | Directory layout conventions from the official Cargo guide |
+| Document | URL | Status | Local copy |
+| --- | --- | --- | --- |
+| Rust API Guidelines | https://rust-lang.github.io/api-guidelines/ | Official API design guide written by the Rust library team; every rule has a C-XXX number (e.g. C-GETTER); self-described as "guidelines, not mandates" | [`rust/rust-api-guidelines/INDEX.md`](../sources/rust/rust-api-guidelines/INDEX.md) |
+| Rust Style Guide | https://doc.rust-lang.org/stable/style-guide/ | Official definition of the default style, the reference standard for rustfmt; 4-space indentation, 100-column line width, trailing commas, etc. | [`rust/rust-style-guide/INDEX.md`](../sources/rust/rust-style-guide/INDEX.md) |
+| Clippy documentation and lint list | https://doc.rust-lang.org/clippy/ and https://rust-lang.github.io/rust-clippy/master/index.html | The official lint tool, currently 828 lints, categorized as correctness(deny)/suspicious/style/complexity/perf(warn)/pedantic/nursery/restriction/cargo(allow) | — |
+| Rust Design Patterns | https://rust-unofficial.github.io/patterns/ | Community-maintained (rust-unofficial org) collection of design patterns/idioms/anti-patterns; unofficial but the de facto standard reference | [`rust/rust-design-patterns/INDEX.md`](../sources/rust/rust-design-patterns/INDEX.md) |
+| Cargo Package Layout | https://doc.rust-lang.org/cargo/guide/project-layout.html | Directory layout conventions from the official Cargo guide | [`rust/cargo-project-layout.md`](../sources/rust/cargo-project-layout.md) |
 
 ## Naming conventions
 

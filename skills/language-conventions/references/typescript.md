@@ -4,9 +4,9 @@
 
 ## Authoritative documents
 
-- **Google TypeScript Style Guide** — https://google.github.io/styleguide/tsguide.html — Google's official public edition (an abridged version of the internal guide, updated by volunteers as needed). Most rules in this file on naming, classes, functions, the type system, and banned features come from here.
-- **TypeScript Handbook** — https://www.typescriptlang.org/docs/handbook/intro.html — the official handbook entry point; for type narrowing see https://www.typescriptlang.org/docs/handbook/2/narrowing.html .
-- **Do's and Don'ts (Declaration Files)** — https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html — the official API type-design guidelines, equally applicable to ordinary source code.
+- **Google TypeScript Style Guide** — https://google.github.io/styleguide/tsguide.html — Google's official public edition (an abridged version of the internal guide, updated by volunteers as needed). Most rules in this file on naming, classes, functions, the type system, and banned features come from here. Offline copy: [`typescript/google-typescript-style-guide/INDEX.md`](../sources/typescript/google-typescript-style-guide/INDEX.md).
+- **TypeScript Handbook** — https://www.typescriptlang.org/docs/handbook/intro.html — the official handbook entry point; for type narrowing see https://www.typescriptlang.org/docs/handbook/2/narrowing.html . Offline copy of the Narrowing chapter: [`typescript/handbook-narrowing.md`](../sources/typescript/handbook-narrowing.md).
+- **Do's and Don'ts (Declaration Files)** — https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html — the official API type-design guidelines, equally applicable to ordinary source code. Offline copy: [`typescript/declaration-files-dos-and-donts.md`](../sources/typescript/declaration-files-dos-and-donts.md).
 - **typescript-eslint Rules** — https://typescript-eslint.io/rules/ — the official rule index (100+ rules), annotated with ✅ recommended / 🔒 strict / 🎨 stylistic / 💭 requires type information.
 - **typescript-eslint Getting Started / Typed Linting** — https://typescript-eslint.io/getting-started/ and https://typescript-eslint.io/getting-started/typed-linting — the official way to configure flat config and type-aware linting.
 - **tsconfig reference** — https://www.typescriptlang.org/tsconfig

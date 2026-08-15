@@ -6,17 +6,17 @@ A summary of Go conventions for AI coding agents. ✓/✗ mark good/bad examples
 
 ## Authoritative documents
 
-| Document | URL | Standing/status |
-|---|---|---|
-| Effective Go | https://go.dev/doc/effective_go | Official. States at the top that it was written in 2009 and is no longer actively updated (no generics/modules), yet remains the baseline for core language conventions |
-| Go Code Review Comments | https://go.dev/wiki/CodeReviewComments | Official wiki. Positions itself as a supplement to Effective Go, a "shorthand checklist" of code review comments |
-| Go Doc Comments | https://go.dev/doc/comment | Official. The specification of doc comment syntax and conventions (gofmt since Go 1.19 reformats doc comments) |
-| Google Go Style Guide | https://google.github.io/styleguide/go/guide | Google's official Go style guide, self-described as **normative and canonical** |
-| Google Go Style Decisions | https://google.github.io/styleguide/go/decisions | Companion to the above, normative but not canonical, subordinate to the guide; naming details live mostly here |
-| Google Go Best Practices | https://google.github.io/styleguide/go/best-practices | Auxiliary document in the same series, self-described as neither normative nor canonical |
-| Uber Go Style Guide | https://github.com/uber-go/guide | Uber's corporate standard, extends Effective Go / CodeReviewComments, the most widely cited third-party guide (raw markdown: raw.githubusercontent.com/uber-go/guide/master/style.md) |
-| golang-standards/project-layout | https://github.com/golang-standards/project-layout | Community collection of layout conventions; its README explicitly states it is **not an official Go standard** |
-| golangci-lint | https://golangci-lint.run/ | Official site of the mainstream lint aggregator |
+| Document | URL | Standing/status | Local copy |
+|---|---|---| --- |
+| Effective Go | https://go.dev/doc/effective_go | Official. States at the top that it was written in 2009 and is no longer actively updated (no generics/modules), yet remains the baseline for core language conventions | [`go/effective-go/INDEX.md`](../sources/go/effective-go/INDEX.md) |
+| Go Code Review Comments | https://go.dev/wiki/CodeReviewComments | Official wiki. Positions itself as a supplement to Effective Go, a "shorthand checklist" of code review comments | [`go/go-code-review-comments.md`](../sources/go/go-code-review-comments.md) |
+| Go Doc Comments | https://go.dev/doc/comment | Official. The specification of doc comment syntax and conventions (gofmt since Go 1.19 reformats doc comments) | [`go/go-doc-comments.md`](../sources/go/go-doc-comments.md) |
+| Google Go Style Guide | https://google.github.io/styleguide/go/guide | Google's official Go style guide, self-described as **normative and canonical** | [`go/google-go-style-guide.md`](../sources/go/google-go-style-guide.md) |
+| Google Go Style Decisions | https://google.github.io/styleguide/go/decisions | Companion to the above, normative but not canonical, subordinate to the guide; naming details live mostly here | [`go/google-go-style-decisions/INDEX.md`](../sources/go/google-go-style-decisions/INDEX.md) |
+| Google Go Best Practices | https://google.github.io/styleguide/go/best-practices | Auxiliary document in the same series, self-described as neither normative nor canonical | [`go/google-go-best-practices/INDEX.md`](../sources/go/google-go-best-practices/INDEX.md) |
+| Uber Go Style Guide | https://github.com/uber-go/guide | Uber's corporate standard, extends Effective Go / CodeReviewComments, the most widely cited third-party guide (raw markdown: raw.githubusercontent.com/uber-go/guide/master/style.md) | [`go/uber-go-style-guide/INDEX.md`](../sources/go/uber-go-style-guide/INDEX.md) |
+| golang-standards/project-layout | https://github.com/golang-standards/project-layout | Community collection of layout conventions; its README explicitly states it is **not an official Go standard** | — |
+| golangci-lint | https://golangci-lint.run/ | Official site of the mainstream lint aggregator | — |
 
 ## Naming conventions
 
@@ -76,6 +76,18 @@ type Request struct{}
 // handles requests.                               // ✗ doesn't start with the name, not a full sentence
 ```
 
+<!-- primary-sources: naming -->
+
+**Primary sources for this section** (full list: [`sources/go/BY-TOPIC.md`](../sources/go/BY-TOPIC.md)):
+
+- Code Review Comments — Initialisms → [`go-code-review-comments.md#initialisms`](../sources/go/go-code-review-comments.md#initialisms)
+- Effective Go — Names → [`effective-go/04-names.md`](../sources/go/effective-go/04-names.md)
+- Google Style Decisions — Naming → [`google-go-style-decisions/02-naming.md`](../sources/go/google-go-style-decisions/02-naming.md)
+- Google Best Practices — Naming → [`google-go-best-practices/02-naming.md`](../sources/go/google-go-best-practices/02-naming.md)
+- Uber Style Guide — Guidelines › Avoid Using Built-In Names → [`uber-go-style-guide/02-guidelines/16-avoid-using-built-in-names.md`](../sources/go/uber-go-style-guide/02-guidelines/16-avoid-using-built-in-names.md)
+
+<!-- /primary-sources -->
+
 ## Error-handling idioms
 
 1. **error is always the last return value**; no in-band error values (-1/""/null to signal failure). When no explanation is needed, use the `(v, ok)` boolean form (CRC "In-Band Errors").
@@ -127,6 +139,18 @@ t, ok := i.(string)        // ✓
 if !ok { /* ... */ }
 ```
 11. **Exported functions return the `error` interface, not a concrete error type** (such as `*os.PathError`) — a concrete nil pointer boxed into an interface becomes a non-nil interface, a classic trap (Google decisions "Returning errors").
+
+<!-- primary-sources: errors -->
+
+**Primary sources for this section** (full list: [`sources/go/BY-TOPIC.md`](../sources/go/BY-TOPIC.md)):
+
+- Code Review Comments — Don't Panic → [`go-code-review-comments.md#don-t-panic`](../sources/go/go-code-review-comments.md#don-t-panic)
+- Effective Go — Errors → [`effective-go/15-errors.md`](../sources/go/effective-go/15-errors.md)
+- Google Style Decisions — Errors → [`google-go-style-decisions/05-errors.md`](../sources/go/google-go-style-decisions/05-errors.md)
+- Google Best Practices — Error handling › Adding information to errors → [`google-go-best-practices/05-error-handling/02-adding-information-to-errors.md`](../sources/go/google-go-best-practices/05-error-handling/02-adding-information-to-errors.md)
+- Uber Style Guide — Guidelines › Errors → [`uber-go-style-guide/02-guidelines/10-errors.md`](../sources/go/uber-go-style-guide/02-guidelines/10-errors.md)
+
+<!-- /primary-sources -->
 
 ## API / type-design idioms
 
@@ -205,6 +229,18 @@ type SMap struct {     // ✓
 ```
 16. **Define `String() string` for types you format-print**, and inside `String` never print the receiver itself with `%s`/`%v` (infinite recursion; convert with `string(m)` first) (Effective Go "Printing").
 
+<!-- primary-sources: api-design -->
+
+**Primary sources for this section** (full list: [`sources/go/BY-TOPIC.md`](../sources/go/BY-TOPIC.md)):
+
+- Code Review Comments — Contexts → [`go-code-review-comments.md#contexts`](../sources/go/go-code-review-comments.md#contexts)
+- Effective Go — Interfaces and other types → [`effective-go/11-interfaces-and-other-types.md`](../sources/go/effective-go/11-interfaces-and-other-types.md)
+- Google Style Decisions — Language › Receiver type → [`google-go-style-decisions/06-language/13-receiver-type.md`](../sources/go/google-go-style-decisions/06-language/13-receiver-type.md)
+- Google Best Practices — Interfaces → [`google-go-best-practices/13-interfaces.md`](../sources/go/google-go-best-practices/13-interfaces.md)
+- Uber Style Guide — Patterns → [`uber-go-style-guide/05-patterns.md`](../sources/go/uber-go-style-guide/05-patterns.md)
+
+<!-- /primary-sources -->
+
 ## Project layout conventions
 
 Go has **no official layout standard** (the project-layout README states it is unofficial, and that it is overkill for small projects/PoCs). Common community conventions:
@@ -217,6 +253,17 @@ Go has **no official layout standard** (the project-layout README states it is u
 - One package per directory; package name = directory base name.
 - Tests live next to the source as `foo_test.go`; black-box tests (testing only the exported API) go in `package foo_test`; test data goes in `testdata/` (automatically ignored by the go toolchain), and files/directories starting with `.`/`_` are likewise ignored.
 - Import grouping: standard library first, remaining groups separated by blank lines, done automatically by `goimports`; `import _` side-effect imports appear only in main packages and tests; `import .` is forbidden except in tests working around circular dependencies (CRC "Imports").
+
+<!-- primary-sources: layout -->
+
+**Primary sources for this section** (full list: [`sources/go/BY-TOPIC.md`](../sources/go/BY-TOPIC.md)):
+
+- Code Review Comments — Import Blank → [`go-code-review-comments.md#import-blank`](../sources/go/go-code-review-comments.md#import-blank)
+- Google Style Decisions — Common libraries → [`google-go-style-decisions/07-common-libraries.md`](../sources/go/google-go-style-decisions/07-common-libraries.md)
+- Google Best Practices — Package size → [`google-go-best-practices/03-package-size.md`](../sources/go/google-go-best-practices/03-package-size.md)
+- Uber Style Guide — Style › Package Names → [`uber-go-style-guide/04-style/05-package-names.md`](../sources/go/uber-go-style-guide/04-style/05-package-names.md)
+
+<!-- /primary-sources -->
 
 ## Common AI anti-patterns
 
