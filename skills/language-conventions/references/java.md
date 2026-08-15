@@ -4,7 +4,7 @@
 
 ## Authoritative documents
 
-- [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) — Google's official Java coding standard, currently in force; consists mainly of hard rules that "can be enforced by a person or a tool" (cited as "Google §N").
+- [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) — Google's official Java coding standard, currently in force; consists mainly of hard rules that "can be enforced by a person or a tool" (cited as "Google §N"). Offline copy: [`java/google-java-style-guide/INDEX.md`](../sources/java/google-java-style-guide/INDEX.md).
 - [JLS §6.1 Declarations — Naming Conventions](https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.1) — the naming conventions built into the Java Language Specification (SE 21); language-level authority, currently in force.
 - *Effective Java, 3rd Edition* (Joshua Bloch, Addison-Wesley 2018) — a book with no official online edition; the de facto collection of best practices in the Java community, cited by item number ("EJ Item N").
 - [Oracle Code Conventions for Java (1999)](https://www.oracle.com/java/technologies/javase/codeconventions-contents.html) — Sun/Oracle revision of 1999-04-20, **archived for historical reference only** (the page itself states "for Archive Purposes Only"); where it conflicts with modern practice, the Google style takes precedence.

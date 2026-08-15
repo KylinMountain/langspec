@@ -81,14 +81,39 @@ Just browsing? Read the files under `skills/language-conventions/` directly.
 ├── .claude-plugin/marketplace.json  # Claude Code marketplace manifest
 └── skills/language-conventions/     # the skill (standard Agent Skills layout)
     ├── SKILL.md                     # entry: cross-language principles + per-language quick looks + lint table
-    └── references/                  # per-language references (7-section structure)
-        ├── go.md  python.md  rust.md  typescript.md  java.md
+    ├── references/                  # per-language references (7-section structure)
+    │   ├── go.md  python.md  rust.md  typescript.md  java.md
+    └── sources/                     # vendored upstream documents, for offline lookup
+        ├── INDEX.md                 # every document; large ones are split into chunks
+        ├── NOTICE.md                # provenance + license of every vendored file
+        ├── LICENSES/                # full license texts (CC-BY-3.0/4.0, Apache-2.0, MPL-2.0, MIT, BSD-3)
+        └── go/ python/ rust/ typescript/ java/
 ```
 
 ## Sources
 
 All rules are distilled from authoritative documents, with links actually verified during research: Effective Go, Go Code Review Comments, Uber Go Style Guide, PEP 8/20/257, Google Python Style Guide, Rust API Guidelines, Rust Style Guide, the Clippy lint list, Google TypeScript Style Guide, TypeScript Handbook, typescript-eslint, Google Java Style Guide, and Effective Java.
 
+Those primary documents that carry an open license are **vendored verbatim** under
+`skills/language-conventions/sources/`, so an agent can check the exact upstream wording
+without network access. Every reference file links its local copy from the "Authoritative
+documents" table.
+
+Documents big enough to swamp an agent's context (Effective Go, the Google style guides,
+PEP 484, the Rust books…) are **split into per-section chunks** — 350 files, none over
+~5k tokens, each with an `INDEX.md` and its own provenance header. The lookup path is
+grep → read the single chunk that matched, never a whole style guide. Sources without a redistribution license (Oracle's JLS, the archived
+1999 Oracle Code Conventions, *Effective Java*) and fast-moving tool documentation
+(ruff, Clippy's lint list, typescript-eslint, …) stay as links only — see
+[sources/NOTICE.md](skills/language-conventions/sources/NOTICE.md).
+
 ## License
 
-[MIT](LICENSE)
+The project's own work — `SKILL.md`, `references/`, and everything else outside
+`skills/language-conventions/sources/` — is [MIT](LICENSE).
+
+Files under `skills/language-conventions/sources/` are third-party documents redistributed
+under their own licenses (CC-BY-3.0/4.0, Apache-2.0, MPL-2.0, MIT OR Apache-2.0,
+BSD-3-Clause, public domain). Per-file provenance and attribution are in
+[sources/NOTICE.md](skills/language-conventions/sources/NOTICE.md); full license texts are
+in [sources/LICENSES/](skills/language-conventions/sources/LICENSES/).

@@ -6,15 +6,15 @@ A compilation of rules that "experienced developers follow by default, but AI-ge
 
 ## Authoritative documents
 
-| Document | URL | Status notes |
-|---|---|---|
-| PEP 8 Style Guide | https://peps.python.org/pep-0008/ | Official style guide, Status: Active |
-| PEP 20 Zen of Python | https://peps.python.org/pep-0020/ | Official design aphorisms, Active; `import this` prints this text |
-| PEP 257 Docstring Conventions | https://peps.python.org/pep-0257/ | Official docstring conventions, Active |
-| PEP 484 Type Hints | https://peps.python.org/pep-0484/ | Foundation of type annotations, Final |
-| PEP 604 Union syntax `X \| Y` | https://peps.python.org/pep-0604/ | Python 3.10+, Final |
-| Google Python Style Guide | https://google.github.io/styleguide/pyguide.html | Google's official current guide, with many decisions not covered by PEP 8 (key reference) |
-| pyproject.toml specification | https://packaging.python.org/en/latest/specifications/pyproject-toml/ | PyPA official packaging specification |
+| Document | URL | Status notes | Local copy |
+|---|---|---| --- |
+| PEP 8 Style Guide | https://peps.python.org/pep-0008/ | Official style guide, Status: Active | [`python/pep-0008/INDEX.md`](../sources/python/pep-0008/INDEX.md) |
+| PEP 20 Zen of Python | https://peps.python.org/pep-0020/ | Official design aphorisms, Active; `import this` prints this text | [`python/pep-0020.md`](../sources/python/pep-0020.md) |
+| PEP 257 Docstring Conventions | https://peps.python.org/pep-0257/ | Official docstring conventions, Active | [`python/pep-0257.md`](../sources/python/pep-0257.md) |
+| PEP 484 Type Hints | https://peps.python.org/pep-0484/ | Foundation of type annotations, Final | [`python/pep-0484/INDEX.md`](../sources/python/pep-0484/INDEX.md) |
+| PEP 604 Union syntax `X \| Y` | https://peps.python.org/pep-0604/ | Python 3.10+, Final | [`python/pep-0604.md`](../sources/python/pep-0604.md) |
+| Google Python Style Guide | https://google.github.io/styleguide/pyguide.html | Google's official current guide, with many decisions not covered by PEP 8 (key reference) | [`python/google-python-style-guide/INDEX.md`](../sources/python/google-python-style-guide/INDEX.md) |
+| pyproject.toml specification | https://packaging.python.org/en/latest/specifications/pyproject-toml/ | PyPA official packaging specification | — |
 
 ## Naming conventions
 
